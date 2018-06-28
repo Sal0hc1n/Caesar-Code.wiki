@@ -1,5 +1,3 @@
-# Guida Galattica al C
-
 ##  II) Strutture avanzate
 ### 2.1 Static
 La variabili hanno la possibilità di essere visibili solo in una funzione (**variabili locali**) o in tutto il programma (**variabili globali**); le variabili locali possono avere un’altra caratteristica, possono essere **statiche**, ovvero, essere definite una volta, ed avere vita propria all’interno di una funzione, con il vantaggio di mantenere il loro valore per tutta la durata dell'esecuzione del programma.
