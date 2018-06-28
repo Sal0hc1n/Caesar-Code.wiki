@@ -1,4 +1,34 @@
-##  II) Strutture avanzate
+## Index
+- II [Strutture Avanzate](https://github.com/Sal0hc1n/Caesar-Code/wiki/Guida-Galattica-al-C#ii-strutture-avanzate)
+  - 2.1 [Static](https://github.com/Sal0hc1n/Caesar-Code/wiki/Guida-Galattica-al-C#21-static)
+  - 2.2 [Struct](https://github.com/Sal0hc1n/Caesar-Code/wiki/Guida-Galattica-al-C#22-struct)
+  - 2.3 [Typedef](https://github.com/Sal0hc1n/Caesar-Code/wiki/Guida-Galattica-al-C#23-typedef)
+  - 2.4 [Union](https://github.com/Sal0hc1n/Caesar-Code/wiki/Guida-Galattica-al-C#24-union)
+  - 2.5 [Enum](https://github.com/Sal0hc1n/Caesar-Code/wiki/Guida-Galattica-al-C#25-enum)
+  - E2 [Tesla](https://github.com/Sal0hc1n/Caesar-Code/wiki/Guida-Galattica-al-C#esercizio-2---prenotazione-tesla)
+- III [Puntatori](https://github.com/Sal0hc1n/Caesar-Code/wiki/Guida-Galattica-al-C#iii-puntatori)
+  - 3.1 [I Puntatori](https://github.com/Sal0hc1n/Caesar-Code/wiki/Guida-Galattica-al-C#31-i-puntatori)
+  - 3.2 [Puntatori e Funzioni](https://github.com/Sal0hc1n/Caesar-Code/wiki/Guida-Galattica-al-C#32-puntatori-e-funzioni)
+  - 3.3 [Puntatori ed Array](https://github.com/Sal0hc1n/Caesar-Code/wiki/Guida-Galattica-al-C#33-puntatori-ed-array)
+  - 3.4 [Puntatori e Strutture](https://github.com/Sal0hc1n/Caesar-Code/wiki/Guida-Galattica-al-C#34-puntatori-e-strutture)
+  - E3 [Biblioteca](https://github.com/Sal0hc1n/Caesar-Code/wiki/Guida-Galattica-al-C#esercizio-3---biblioteca)
+- IV [Gestione della Memoria](https://github.com/Sal0hc1n/Caesar-Code/wiki/Guida-Galattica-al-C#iv-gestione-della-memoria)
+  - 4.1 [Organizzazione della Memoria](https://github.com/Sal0hc1n/Caesar-Code/wiki/Guida-Galattica-al-C#41-organizzazione-della-memoria)
+  - 4.2 [Malloc e le Funzioni per Allocare Dinamicamente](https://github.com/Sal0hc1n/Caesar-Code/wiki/Guida-Galattica-al-C#42-malloc-e-le-funzioni-per-allocare-memoria-dinamicamente)
+  - 4.3 [Realloc Array di Dimensioni Variabili](https://github.com/Sal0hc1n/Caesar-Code/wiki/Guida-Galattica-al-C#43-realloc-array-di-dimensioni-variabili)
+- V [Liste](https://github.com/Sal0hc1n/Caesar-Code/wiki/Guida-Galattica-al-C#v-liste)
+  - 5.1 [Introduzione alle Liste](https://github.com/Sal0hc1n/Caesar-Code/wiki/Guida-Galattica-al-C#51-introduzione-alle-liste)
+  - 5.2 [Gestione di una Lista Parte 1](https://github.com/Sal0hc1n/Caesar-Code/wiki/Guida-Galattica-al-C#52-gestione-di-una-lista-parte-1)
+  - 5.3 [Gestione di una Lista Parte 2](https://github.com/Sal0hc1n/Caesar-Code/wiki/Guida-Galattica-al-C#53-gestione-di-una-lista-parte-2)
+- VI [Input/Output sui file](https://github.com/Sal0hc1n/Caesar-Code/wiki/Guida-Galattica-al-C#vi--input--output-sui-file)
+  - 6.1 [introduzione I/O](https://github.com/Sal0hc1n/Caesar-Code/wiki/Guida-Galattica-al-C#61-introduzione-io)
+  - 6.2 [fopen](https://github.com/Sal0hc1n/Caesar-Code/wiki/Guida-Galattica-al-C#62-fopen)
+  - 6.3 [fprinf e fscanf](https://github.com/Sal0hc1n/Caesar-Code/wiki/Guida-Galattica-al-C#63-fprintf-e-fscanf)
+  - 6.4 [fflush e fclose](https://github.com/Sal0hc1n/Caesar-Code/wiki/Guida-Galattica-al-C#64-fflush-e-fclose)
+  - 6.5 [I/O su stringhe](https://github.com/Sal0hc1n/Caesar-Code/wiki/Guida-Galattica-al-C#65-io-su-stringhe)
+- [Aiuti e soluzioni esercizi](https://github.com/Sal0hc1n/Caesar-Code/wiki/Guida-Galattica-al-C#aiuti-e-soluzioni-esercizi)
+
+##  II) Strutture Avanzate
 ### 2.1 Static
 La variabili hanno la possibilità di essere visibili solo in una funzione (**variabili locali**) o in tutto il programma (**variabili globali**); le variabili locali possono avere un’altra caratteristica, possono essere **statiche**, ovvero, essere definite una volta, ed avere vita propria all’interno di una funzione, con il vantaggio di mantenere il loro valore per tutta la durata dell'esecuzione del programma.
 
@@ -107,7 +137,7 @@ int anno = raccolta[658].anno_pubblicazione;
 // stampa il titolo del 23mo libro
 printf ("%s \n", raccolta[22].titolo);
 ```
-### 2.4  Union
+### 2.4 Union
 
 Il tipo di dato **union** serve per memorizzare tipi di dati diversi nella stessa locazione di memoria.
 Un tipo di dato *union* viene dichiarato con molti campi differenti ma essi sono in mutua esclusione e cioè la scelta di uno esclude automaticamente le altre.
@@ -143,7 +173,7 @@ struct bar y;
 y.a = 3; // OK
 y.b = 'c'; // OK
 ```
-### 2.5  Enum
+### 2.5 Enum
 Un'enumerazione è un set di costanti di tipo Integer caratterizzate da un tag.
 Le variabili di tipo `enum` possono essere utilizzate nelle espressioni di indicizzazione e come operandi di tutti gli operatori aritmetici e relazionali. Le enumerazioni forniscono un'alternativa alla direttiva per il preprocessore `#define` con il vantaggio che i valori possono essere generati automaticamente e sono conformi alle normali regole di ambito.
 ```c
@@ -178,8 +208,8 @@ L'utente sceglierà il giorno in cui ritirarla in base ad alcune date fornite da
 
 **NB**: *Aiuti e soluzioni a fine libro*
 
-## III) I Puntatori
-### 3.1 Puntatori
+## III) Puntatori
+### 3.1 I Puntatori
 > **Un puntatore è una variabile che contiene l’indirizzo di memoria di un’altra variabile**.
 
 L’importanza dei puntatori risiede nel fatto che si possono manipolare sia il puntatore che la variabile puntata (cioè la variabile memorizzata a quell’indirizzo di memoria).
@@ -359,7 +389,7 @@ Scrivere un programma che permette di ordinare i libri di una biblioteca per:
 **NB**: *Aiuti e soluzioni a fine libro*
 
 ## IV) Gestione della memoria
-### 4.1 Come è organizzata la memoria
+### 4.1 Organizzazione della memoria
 
 La memoria è divisa sostanzialmente in due parti:
 
