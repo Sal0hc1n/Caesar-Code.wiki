@@ -12,9 +12,9 @@ typedef char stringa[MAX_RIGA + 1];
 /* Struttura che rappresenta un evento letto nel file. */
 struct evento
 {
-	int orario;          // In secondi dal 1/1/2015.
+	int orario;			 // In secondi dal 1/1/2015.
 	stringa nome_evento; // Nome della bevanda oppure "RICARICA"
-	int importo;         // importo in centensimi di euro
+	int importo;		 // importo in centensimi di euro
 };
 
 /*
@@ -44,19 +44,19 @@ struct evento *leggi_file(const char *nome, int *numero_eventi)
 
 	/* array che conterra'  l' evento letto */
 	struct evento *chiavetta;
-	
+
 	/*riga*/
 	stringa riga;
-	
+
 	/* apertura del file */
 	f = fopen(nome, "r");
 	if (f == NULL)
 	{
-           perror("leggi_file");
-	   exit(1);
+		perror("leggi_file");
+		exit(1);
 	}
 
-    /* alloca_memoria:
+	/* alloca_memoria:
      * Iniziamo allocando lo spazio per 16 elementi.
      * Se ne dovessero servire di piu`, allocheremmo uno spazio maggiore
      * con realloc. 
@@ -75,17 +75,16 @@ struct evento *leggi_file(const char *nome, int *numero_eventi)
 		campi_letti = sscanf(riga, "%d %s %d", &orario, nome_evento, &importo);
 		if (campi_letti == 3)
 		{
-		  chiavetta[numero_riga].orario = orario;
-		  strcpy(chiavetta[numero_riga].nome_evento, nome_evento);
-		  chiavetta[numero_riga].importo = importo;
-
+			chiavetta[numero_riga].orario = orario;
+			strcpy(chiavetta[numero_riga].nome_evento, nome_evento);
+			chiavetta[numero_riga].importo = importo;
 		}
 		else
 		{
-		  printf("numero campi_letti= %d\n", campi_letti);
-		  free(chiavetta);
-		  fclose(f);
-		  exit(1);
+			printf("numero campi_letti= %d\n", campi_letti);
+			free(chiavetta);
+			fclose(f);
+			exit(1);
 		}
 		numero_riga++;
 
@@ -94,14 +93,14 @@ struct evento *leggi_file(const char *nome, int *numero_eventi)
          */
 		if (numero_riga == elementi_allocati)
 		{
-		  elementi_allocati *= 2;
-		  chiavetta = realloc(chiavetta, sizeof(struct evento) * elementi_allocati);
-		  if (chiavetta == NULL)
-		     {
-			perror("realloca_memoria");
-			fclose(f);
-			exit(1);
-		     }
+			elementi_allocati *= 2;
+			chiavetta = realloc(chiavetta, sizeof(struct evento) * elementi_allocati);
+			if (chiavetta == NULL)
+			{
+				perror("realloca_memoria");
+				fclose(f);
+				exit(1);
+			}
 		}
 	}
 
@@ -216,7 +215,7 @@ int caffe_orari(struct evento *chiavetta, int numero_eventi)
 			/* Aggiunge un nuovo caffe` per il periodo corrente */
 			caffe++;
 			/* Aggiorna il periodo spostandone l'inizio finche' la durata
-	  non scende sotto un'ora. */
+			non scende sotto un'ora. */
 			while (chiavetta[fine].orario - chiavetta[inizio].orario > 60 * 60)
 			{
 				if (strcmp(chiavetta[inizio].nome_evento, "CAFFE") == 0)
@@ -241,7 +240,7 @@ int main(int argc, char *argv[])
 	int numero_eventi = 0;
 	int ricariche;
 	int sequenza;
-	
+
 	int i;
 
 	struct evento *chiavetta;
@@ -279,5 +278,4 @@ int main(int argc, char *argv[])
 	free(chiavetta);
 	return 0;
 }
-
 ```
