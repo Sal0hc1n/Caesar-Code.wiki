@@ -83,7 +83,6 @@ struct evento *leggi_file(const char *nome, int *numero_eventi)
 		else
 		{
 			printf("numero campi_letti= %d\n", campi_letti);
-			printf("riga numero %d saltata a causa di un errore di formattazione\n", numero_riga + 1);
 			free(chiavetta);
 			fclose(f);
 			exit(1);
